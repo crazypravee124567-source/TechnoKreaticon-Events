@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, X, Ticket, Mail } from 'lucide-react'
 import { events, feeLabel, eventName, eventDate, dateLabel, formatLabel } from '../../lib/summit'
+import { RegistrationFlow } from './RegistrationFlow'
 
 export function SummitForm({ event, close }) {
   const signup = Boolean(event)
@@ -90,11 +91,11 @@ export function Registration({ event, close }) {
     el.showModal()
     return () => { el.close(); trigger?.focus({ preventScroll: true }) }
   }, [])
-  return <dialog aria-labelledby="register-title" ref={dialog} data-lenis-prevent=""
+  return <dialog className="registration-dialog" aria-labelledby="register-title" ref={dialog} data-lenis-prevent=""
     onCancel={close} onClick={e => { if (e.target === dialog.current) close() }}>
     <div className="dialog-body">
       <button className="close" aria-label="Close registration" onClick={close}><X size={21} /></button>
-      <SummitForm event={event} close={close} />
+      <RegistrationFlow event={event} close={close} />
     </div>
   </dialog>
 }

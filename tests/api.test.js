@@ -44,3 +44,79 @@ test('API refuses reads and returns errors instead of false success', async () =
   assert.equal((await worker.fetch(req, {})).status, 405)
   assert.equal((await submit(undefined, 'contact', contact)).status, 503)
 })
+
+test('individual registration validates fields and persists full profile', async t => {
+  const db = await localDatabase()
+  t.after(() => db.db.close())
+  const payload = {
+    event: 'campus-ai',
+    registrationType: 'individual',
+    name: 'Aarav Sharma',
+    email: 'aarav@example.edu',
+    mobile: '+91 98765 43210',
+    college: 'PPG Institute of Technology',
+    department: 'Computer Science',
+    yearOfStudy: '3rd Year',
+    skills: 'React, Node.js, Python',
+    projectIdea: 'AI study planner',
+  }
+  const res = await submit(db, 'register', payload)
+  assert.equal(res.status, 200)
+  const body = await res.json()
+  assert.equal(body.registrationType, 'individual')
+  assert.ok(body.registrationId)
+  const row = db.db.prepare('SELECT * FROM registrations WHERE email = ?').get('aarav@example.edu')
+  assert.equal(row.college, 'PPG Institute of Technology')
+  assert.equal(row.skills, 'React, Node.js, Python')
+
+  assert.equal((await submit(db, 'register', { ...payload, mobile: '123' })).status, 422)
+  assert.equal((await submit(db, 'register', { ...payload, skills: '' })).status, 422)
+})
+
+test('team registration validates team size, members, and prevents duplicate emails', async t => {
+  const db = await localDatabase()
+  t.after(() => db.db.close())
+  const teamPayload = {
+    event: 'campus-ai',
+    registrationType: 'team',
+    teamName: 'CyberBuilders',
+    teamSize: 3,
+    college: 'PPG Institute of Technology',
+    department: 'AI & DS',
+    name: 'Priya Nair',
+    email: 'priya@example.edu',
+    mobile: '9876543210',
+    yearOfStudy: '4th Year',
+    members: [
+      { name: 'Karan Mehta', email: 'karan@example.edu', mobile: '9876543211', department: 'CSE', yearOfStudy: '3rd Year' },
+      { name: 'Divya Raj', email: 'divya@example.edu', mobile: '9876543212', department: 'IT', yearOfStudy: '3rd Year' },
+    ],
+  }
+  const res = await submit(db, 'register', teamPayload)
+  assert.equal(res.status, 200)
+  const row = db.db.prepare('SELECT * FROM registrations WHERE team_name = ?').get('CyberBuilders')
+  assert.equal(row.team_size, 3)
+  assert.equal(JSON.parse(row.members_json).length, 2)
+
+  // Reject invalid team sizes
+  assert.equal((await submit(db, 'register', { ...teamPayload, teamSize: 1, members: [] })).status, 422)
+  assert.equal((await submit(db, 'register', { ...teamPayload, teamSize: 5 })).status, 422)
+
+  // Reject duplicate email (leader vs member)
+  assert.equal((await submit(db, 'register', {
+    ...teamPayload,
+    members: [
+      { ...teamPayload.members[0], email: 'PRIYA@EXAMPLE.EDU' },
+      teamPayload.members[1],
+    ],
+  })).status, 422)
+
+  // Reject duplicate email (member vs member)
+  assert.equal((await submit(db, 'register', {
+    ...teamPayload,
+    members: [
+      teamPayload.members[0],
+      { ...teamPayload.members[1], email: 'karan@example.edu' },
+    ],
+  })).status, 422)
+})

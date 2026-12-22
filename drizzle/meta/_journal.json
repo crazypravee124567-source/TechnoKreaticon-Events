@@ -8,6 +8,13 @@
       "when": 1797933187811,
       "tag": "0000_normal_rage",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797952277160,
+      "tag": "0001_milky_nico_minoru",
+      "breakpoints": true
     }
   ]
 }
