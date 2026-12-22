@@ -1,0 +1,146 @@
+.glass { background: #ffffffc9; border: 1px solid #e0e1e5; backdrop-filter: blur(22px); box-shadow: 0 18px 60px #141e300d }
+.page { padding-block: clamp(56px, 6vw, 110px) clamp(72px, 8vw, 154px) }
+.page-heading { margin-bottom: clamp(30px, 4vw, 62px) }
+.page .display { font-size: min(9.65vw, 10.25rem); margin: .18em 0 .25em -.025em; line-height: 1 }
+.page .display span { color: var(--red) }
+.page-heading p, .location p { font-size: clamp(1rem, 1.25vw, 1.3rem); max-width: 57ch; letter-spacing: -.018em }
+.faq-help {
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin: 6vw 0 2.8vw;
+}
+.location p { margin-top: .82rem }
+.location .eyebrow { margin-bottom: 1.3rem }
+.event-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.8vw; row-gap: 4.5rem }
+.event-card { display: flex; flex-direction: column; background: white; transform-style: preserve-3d }
+.event-image { position: relative; overflow: hidden; aspect-ratio: 1.6; background: var(--paper) }
+.event-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.17,.67,.24,1) }
+.event-card:hover img { transform: scale(1.1) }
+.card-focus {
+  position: absolute; inset: 0; display: flex; align-items: flex-end; background: linear-gradient(transparent 35%, #000b);
+  color: white; font-size: 1rem; font-weight: 500; padding: 1.5rem; opacity: 0; transition: opacity .3s;
+}
+.card-focus span { transform: translateY(12px); transition: transform .3s }
+.event-card:is(:hover, :focus-within) .card-focus { opacity: 1 }
+.event-card:is(:hover, :focus-within) .card-focus span { transform: translateY(0) }
+.card-details { padding: 1.5rem .2rem .35rem; display: flex; flex-direction: column; align-items: flex-start; flex-grow: 1 }
+.card-details h3 { margin-block: .7rem }
+.card-details p { margin-bottom: 1.6rem; text-wrap: initial }
+.card-details .btn { margin-top: auto; min-height: 43px; padding: .75rem 1.25rem; font-size: .91rem }
+.session-info { display: flex; gap: .8rem; flex-wrap: wrap; color: #5c5e69; font-size: .9rem; margin: .25rem 0 .75rem }
+.filter-row { display: flex; gap: .62rem; flex-wrap: wrap; margin-block: 1.6rem 2.5rem }
+.filter-row button, .segmented button {
+  border: 1px solid var(--line); border-radius: 3rem; padding: .75rem 1.25rem;
+  line-height: 1.25; font-size: .94rem; font-weight: 520; letter-spacing: -.014em;
+}
+.filter-row button:hover { border-color: #666 }
+.filter-row button[aria-pressed=true], .segmented button[aria-pressed=true] { background: var(--ink); color: white; border-color: var(--ink) }
+.contact-top, .location { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; align-items: start }
+.contact-top .page-heading { margin: 0; position: relative }
+.contact-top .display { font-size: min(8.25vw, 9rem) }
+.contact-top p { max-width: 39ch }
+.contact-form { padding: clamp(26px, 3.25vw, 62px); border-radius: 20px }
+.globe-control { height: 355px; width: 100%; display: flex; gap: .5rem; justify-content: center; align-items: end; cursor: grab; touch-action: pan-y; color: #484953; font: 500 .8125rem/1.4 var(--mono); text-transform: uppercase }
+.globe-control:active { cursor: grabbing }
+.globe-backup { position: absolute; inset: 0; margin: auto; width: 220px; height: 220px; border-radius: 50%; border: 1px solid #787d8a; background: repeating-radial-gradient(ellipse 25% 52%, transparent, transparent 14%, #777a8444 15%, transparent 16%), repeating-linear-gradient(0deg, #888b9300 0 14px, #888b9355 15px 16px); transition: transform .5s }
+.globe-backup:before { position: absolute; content: ''; width: 116%; height: 26%; border: 2px solid var(--red); left: -8%; top: 37%; border-radius: 50%; transform: rotate(-24deg) }
+.location p { max-width: 37ch }
+.location iframe, .location img { width: 100%; height: clamp(280px, 25vw, 480px); object-fit: cover; border: none; background: var(--paper) }
+.actions { display: flex; flex-wrap: wrap; margin-top: 1.55rem; gap: .7rem }
+.actions .btn { font-size: .92rem; min-height: 45px; padding: .85rem 1.25rem }
+
+dialog { color: var(--ink); width: min(92vw, 510px); margin: auto; max-height: 92dvh; border: none; background: #fffffff7; border-radius: 20px; overflow: auto }
+dialog[open] { animation: enter .32s cubic-bezier(.22,1,.36,1) both }
+dialog::backdrop { background: #11141d66; backdrop-filter: blur(9px) }
+@keyframes enter { from { opacity: 0; transform: translateY(25px) scale(.97) } }
+.dialog-body { position: relative; padding: clamp(26px, 4vw, 42px) }
+.close { width: 38px; height: 38px; display: grid; place-items: center; position: absolute; top: 18px; right: 18px; border-radius: 50% }
+.close:hover { background: #eff0f3 }
+.summit-form, .result { display: grid; gap: 1.125rem }
+.summit-form h2, .result h2 { font-size: clamp(1.8rem, 3vw, 2.6rem) }
+.summit-form p { margin-top: -.4rem }
+.summit-form label { display: grid; gap: .47rem; font-size: .91rem; font-weight: 580; letter-spacing: -.015em }
+.summit-form :is(input, select, textarea) {
+  background: #fafafa; font-size: 1rem; color: var(--ink); font-weight: 420; width: 100%;
+  border-radius: 9px; padding: .77rem 1rem; border: 1px solid #cfd1d6; min-height: 46px;
+}
+.summit-form :is(input, select, textarea):focus { outline: 2px solid #1155ff; outline-offset: 1px }
+.summit-form textarea { resize: vertical; min-height: 116px }
+.summit-form small { font-size: .8125rem; line-height: 1.5; color: #63666f }
+.summit-form .bot-field { display: none }
+.select-field { position: relative }
+.select-field select { appearance: none; padding-right: 2.6rem }
+.select-field svg { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); pointer-events: none }
+.segmented { display: flex; background: #f0f1f4; border-radius: 32px; padding: .25rem; margin-bottom: .38rem }
+.segmented button { flex: 1; border: 0; padding-inline: .5rem }
+.form-error { color: #ba1025; font-size: .94rem }
+
+.faq { max-width: 1080px }
+.faq .page-heading { margin-bottom: 2rem }
+.search { display: flex; align-items: center; gap: 1rem; border: 1px solid #ced0d4; border-radius: 12px; padding: 0 1.3rem; min-height: 64px; color: var(--muted) }
+.search:focus-within { outline: 2px solid #1155ff }
+.search input { flex: 1; min-width: 0; outline: none; color: var(--ink) }
+.search input::-webkit-search-cancel-button { display: none }
+.question { border-top: 1px solid var(--line) }
+.question h3 { font-size: clamp(1.18rem, 1.7vw, 1.65rem); letter-spacing: -.035em; font-weight: 560; line-height: 1.3 }
+.question button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; padding-block: 1.7rem; text-align: left }
+.question svg { flex-shrink: 0; transition: transform .36s }
+.question [aria-expanded=true] svg { transform: rotate(135deg); color: var(--red) }
+.question > div { height: 0; overflow: hidden }
+.question p { padding-bottom: 1.8rem; font-size: 1.06rem; max-width: 69ch }
+.no-results { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap }
+.faq-help { margin-bottom: 0; padding-top: 3rem; border-top: 1px solid var(--line) }
+
+@media (max-width: 1000px) {
+  .event-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 3rem 1.4rem }
+}
+@media (max-width: 740px) {
+  .page { padding-block: 42px 64px }
+  .page .display { font-size: 12.9vw; margin-block: .28em .32em }
+  .catalog .display { font-size: min(15vw, 6rem); max-width: 8ch }
+  .faq-help { flex-direction: column; align-items: flex-start; gap: 1.25rem; margin-block: 3.5rem 2.1rem }
+  .event-grid, .contact-top, .location { grid-template-columns: minmax(0, 1fr); gap: 2.2rem }
+  .card-details { padding-top: 1.25rem }
+  .card-details p { margin-bottom: 1.1rem }
+  .filter-row { gap: .5rem; margin-bottom: 2rem }
+  .filter-row button, .segmented button { font-size: .875rem; padding: .62rem .88rem }
+  .location iframe, .location img { height: 240px }
+  .globe-control { height: 280px }
+  .globe-backup { width: 176px; height: 176px }
+  .contact-form { padding: 20px }
+  .segmented button { padding-inline: .28rem }
+  .dialog-body .eyebrow { max-width: 85%; font-size: .75rem; letter-spacing: .01em }
+  .question button { padding-block: 1.3rem }
+  .question p { font-size: 1rem }
+  .actions .btn { padding-inline: 1rem }
+}
+
+.about, .faq, .contact { border-top: 1px solid var(--line) }
+.about-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; margin-bottom: clamp(36px,5vw,90px) }
+.about-copy .display { font-size: min(7.2vw, 8rem); max-width: 8ch }
+.about-copy .display span { display: block }
+.social { margin-top: .5rem; font-family: var(--mono) }
+.about-copy p { margin-top: 1rem; font-size: clamp(1rem, 1.23vw, 1.4rem) }
+.about-copy .ethos { font-size: clamp(2rem,3.2vw,4rem); margin: 0; font-weight: 570; letter-spacing: -.05em; color: var(--ink); line-height: 1.12; text-wrap: balance }
+.location { align-items: center }
+.contact-links { display: grid; gap: .9rem }
+.contact-links a { display: inline-flex; gap: .8rem; align-items: center; width: fit-content; font-size: clamp(.9rem,1.22vw,1.25rem) }
+.contact-links a:hover { color: #c61b2c }
+.globe-area { position: relative }
+.globe-area .scene-contact { inset: 0 0 26px; z-index: 0 }
+.globe-control { position: relative }
+.coordinators { margin-top: 3rem; border-block: 1px solid var(--line) }
+.coordinators summary { display: flex; align-items: center; gap: .7rem; justify-content: space-between; padding-block: 1.5rem; font-size: clamp(1.25rem, 2vw, 2rem); font-weight: 580; letter-spacing: -.04em; cursor: pointer }
+.coordinators[open] svg { transform: rotate(180deg); color: var(--red) }
+.coordinators dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-bottom: 2rem }
+.coordinators dt { font-weight: 620; margin-bottom: .32rem }
+.coordinators dd { color: var(--muted) }
+@media (max-width: 740px) {
+  .about-copy, .coordinators dl { grid-template-columns: 1fr; gap: 1.7rem }
+  .about-copy .display { max-width: none; font-size: 12vw }
+  .about-copy .display span { display: inline }
+  .contact-links a { gap: .5rem }
+}
+
+.history ol { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.25rem; padding-bottom: 2rem }
+.history li { border-radius: 12px; padding: 1.5rem }
+.history h3 { font: 400 clamp(1.6rem,2.4vw,3rem)/1.15 var(--display); text-transform: uppercase; margin-bottom: 1rem }
+@media (max-width: 800px) { .history ol { grid-template-columns: 1fr } }
