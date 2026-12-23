@@ -1,0 +1,231 @@
+.tk-countdown {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 78% 58%, #e1e5eb80, transparent 60%), linear-gradient(white, var(--paper));
+  border-top: 1px solid var(--line);
+}
+
+.tk-countdown::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, #a5adb51c 1px, transparent 1px),
+    linear-gradient(to bottom, #a5adb51c 1px, transparent 1px);
+  background-position: center;
+  background-size: max(7.5vw, 68px) max(7.5vw, 68px);
+}
+
+.tk-countdown-layout {
+  display: grid;
+  gap: clamp(28px, 3.5vw, 52px);
+}
+
+.tk-countdown-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+}
+
+.tk-countdown-copy .eyebrow::before {
+  width: 21px;
+  height: 15px;
+  margin-left: 3px;
+  transform: skewX(-21deg);
+  background: linear-gradient(to right, var(--red) 23%, transparent 23% 38%, var(--red) 38% 62%, transparent 62% 77%, var(--red) 77%);
+}
+
+.tk-countdown.page .display {
+  font-size: min(7.2vw, 7.6rem);
+  margin: 0.16em 0 0 -0.025em;
+  line-height: 0.96;
+}
+
+.tk-countdown-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.75rem;
+  font-weight: 540;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  padding-bottom: 0.35rem;
+}
+
+.tk-countdown-meta :is(time, span) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.58rem;
+}
+
+.tk-countdown-meta svg {
+  color: #d9182b;
+  flex-shrink: 0;
+}
+
+.tk-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 24px);
+}
+
+.tk-countdown-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: clamp(20px, 2.5vw, 34px) clamp(18px, 2.2vw, 30px);
+  border-radius: 16px;
+  transform-style: preserve-3d;
+  transition: border-color 0.24s, box-shadow 0.24s, transform 0.24s;
+}
+
+.tk-countdown-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: clamp(18px, 2.2vw, 30px);
+  width: 28px;
+  height: 3px;
+  background: var(--red);
+  border-radius: 0 0 3px 3px;
+  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tk-countdown-card:hover {
+  border-color: #8e929b;
+  box-shadow: 0 20px 48px #141e3014;
+}
+
+.tk-countdown-card:hover::after {
+  width: 52px;
+}
+
+.tk-countdown-value-wrap {
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  padding-top: 0.35rem;
+}
+
+.tk-countdown-value {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(3rem, 6.2vw, 6.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(170deg, #0e0e0f 34%, #29292d 72%, #121214 85%);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.tk-digit-animate {
+  animation: tkDigitTick 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tkDigitTick {
+  from {
+    opacity: 0.45;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tk-countdown-label {
+  margin-top: 0.75rem;
+  font-family: var(--mono);
+  font-size: clamp(0.75rem, 0.92vw, 0.875rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tk-started-banner {
+  border-radius: 16px;
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px);
+  border-color: var(--red);
+  background: #fff8f8;
+  box-shadow: 0 18px 60px #ff334414;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.tk-started-animate {
+  animation: tkStartedEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tkStartedEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tk-started-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 30px;
+  background: var(--ink);
+  color: white;
+  font: 500 0.78rem/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.tk-started-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.tk-started-text {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2.1rem, 4.4vw, 4.2rem);
+  line-height: 1;
+}
+
+@media (max-width: 800px) {
+  .tk-countdown.page .display {
+    font-size: 12.2vw;
+  }
+
+  .tk-countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .tk-countdown-card {
+    padding: 20px 16px;
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-digit-animate,
+  .tk-started-animate {
+    animation: none !important;
+  }
+}

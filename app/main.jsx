@@ -6,6 +6,7 @@ import { Cursor } from '../components/layout/Controls'
 import SmoothScroll from '../components/layout/SmoothScroll'
 import Scene from '../components/canvas/Scene'
 import HackathonAgenda from '../components/hero/HackathonAgenda'
+import CountdownTimer from '../components/ui/CountdownTimer'
 import { Registration } from '../components/ui/Forms'
 import { useReducedMotion } from '../lib/motion'
 import { eventName } from '../lib/summit'
@@ -41,6 +42,7 @@ function App() {
             <Scene {...{ route, chapter, reduced }} />
             <Landing {...{ chapter, change, register, reduced }} />
           </div>
+          <CountdownTimer reduced={reduced} />
           <About />
           <HackathonAgenda reduced={reduced} register={register} />
           <Venue />
