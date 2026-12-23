@@ -1,0 +1,94 @@
+.tk-gallery {
+  border-top: 1px solid var(--line);
+}
+
+.tk-gallery-header {
+  margin-bottom: clamp(28px, 3.6vw, 52px);
+}
+
+.tk-gallery-header .eyebrow::before {
+  width: 21px;
+  height: 15px;
+  margin-left: 3px;
+  transform: skewX(-21deg);
+  background: linear-gradient(to right, var(--red) 23%, transparent 23% 38%, var(--red) 38% 62%, transparent 62% 77%, var(--red) 77%);
+}
+
+.tk-gallery.page .display {
+  font-size: min(7.2vw, 7.6rem);
+  margin: 0.16em 0 0 -0.025em;
+  line-height: 0.96;
+}
+
+.tk-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.tk-gallery-card {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.24s, box-shadow 0.24s, transform 0.24s;
+}
+
+.tk-gallery-card:hover {
+  border-color: #8e929b;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 48px #141e3014;
+}
+
+.tk-gallery-frame {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.tk-gallery-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.17, 0.67, 0.24, 1);
+}
+
+.tk-gallery-card:hover .tk-gallery-frame img {
+  transform: scale(1.05);
+}
+
+.tk-gallery-card figcaption {
+  padding: 0.95rem 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.tk-gallery-card figcaption::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  flex-shrink: 0;
+}
+
+@media (max-width: 740px) {
+  .tk-gallery.page .display {
+    font-size: 12.2vw;
+  }
+
+  .tk-gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
