@@ -47,6 +47,7 @@ export default function Scene({ route, chapter, reduced, rotation }) {
   }, [active, reduced, supported])
   const withCanvas = !failed && !reduced && supported
   return <div ref={host} aria-hidden="true" className={'scene-host ' + (home ? 'scene-home' : 'scene-contact')} hidden={!active}>
+    {home && <img className="scene-home-bg" src="/media/ppg-college.avif" alt="" fetchPriority="high" />}
     {(!withCanvas || !ready) && home && <Poster chapter={chapter} reduced={reduced} />}
     {(!withCanvas || !ready) && !home && active && <div className="globe-backup" style={{ transform: 'rotate(' + rotation + 'deg)' }} />}
     {withCanvas && <SceneBoundary onFailure={onFailure}>

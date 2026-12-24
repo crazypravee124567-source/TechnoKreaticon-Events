@@ -7,8 +7,10 @@ export default function Poster({ chapter, reduced }) {
   const stage = useRef(null)
   const subject = useRef(null)
   const [width, setWidth] = useState(window.innerWidth)
+  const subjectImage = chapters[chapter].image
   useLayoutEffect(() => {
     const update = () => {
+      if (!subject.current) return
       const { width, height } = stage.current.getBoundingClientRect()
       setWidth(width)
       const box = subjectBox(width, height, chapter)
@@ -19,7 +21,7 @@ export default function Poster({ chapter, reduced }) {
     const resize = new ResizeObserver(update)
     resize.observe(stage.current)
     return () => resize.disconnect()
-  }, [chapter])
+  }, [chapter, subjectImage])
   useLayoutEffect(() => {
     if (reduced) return
     const el = stage.current
@@ -31,13 +33,13 @@ export default function Poster({ chapter, reduced }) {
     }, el)
     const move = e => {
       const factor = e.clientX / window.innerWidth - 0.5
-      gsap.to(subject.current, { x: factor * 14, rotationY: factor * 5, transformPerspective: 1100, duration: 0.7, overwrite: 'auto' })
+      if (subject.current) gsap.to(subject.current, { x: factor * 14, rotationY: factor * 5, transformPerspective: 1100, duration: 0.7, overwrite: 'auto' })
       gsap.to(el.querySelectorAll('.poster-tile'), { x: i => factor * (i % 2 ? -16 : 16), duration: 0.8, overwrite: 'auto' })
     }
     window.addEventListener('pointermove', move)
     const portrait = subject.current
     return () => {
-      gsap.killTweensOf([portrait, ...el.querySelectorAll('.poster-tile')])
+      gsap.killTweensOf([portrait, ...el.querySelectorAll('.poster-tile')].filter(Boolean))
       ctx.revert()
       window.removeEventListener('pointermove', move)
     }
@@ -46,6 +48,6 @@ export default function Poster({ chapter, reduced }) {
     {tileLayout(width).map(tile => <img key={tile.name} alt="" className="poster-tile"
       src={'/media/' + tile.name + '.webp'} style={{ left: tile.x * 100 + '%', top: tile.y * 100 + '%',
         width: tile.w * 100 + '%', opacity: tile.z < -180 ? .53 : 1, transform: 'translate(-50%,-50%) rotate(' + tile.angle + 'deg)' }} />)}
-    <img ref={subject} alt="" className="poster-subject" fetchPriority="high" src={'/media/' + chapters[chapter].image + '.webp'} />
+    {subjectImage && <img ref={subject} alt="" className="poster-subject" fetchPriority="high" src={'/media/' + subjectImage + '.webp'} />}
   </div>
 }

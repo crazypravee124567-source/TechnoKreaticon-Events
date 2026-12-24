@@ -133,8 +133,74 @@ dialog::backdrop { background: #11141d66; backdrop-filter: blur(9px) }
 .coordinators dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-bottom: 2rem }
 .coordinators dt { font-weight: 620; margin-bottom: .32rem }
 .coordinators dd { color: var(--muted) }
+.coordinator-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  padding-bottom: 2.4rem;
+}
+.coordinator-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 16px;
+  transform-style: preserve-3d;
+  transition: border-color .24s, box-shadow .24s, transform .24s;
+}
+.coordinator-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.35rem;
+  width: 24px;
+  height: 3px;
+  background: var(--red);
+  border-radius: 0 0 3px 3px;
+  transition: width .3s cubic-bezier(.22,1,.36,1);
+}
+.coordinator-card:hover {
+  border-color: #8e929b;
+  box-shadow: 0 18px 42px #141e3014;
+}
+.coordinator-card:hover::after { width: 46px }
+.coordinator-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: white;
+  font: 500 1rem/1 var(--mono);
+  letter-spacing: .04em;
+  transition: background-color .24s, transform .24s;
+}
+.coordinator-card:hover .coordinator-avatar {
+  background: var(--red);
+  transform: scale(1.04);
+}
+.coordinator-info { display: grid; gap: .28rem; min-width: 0 }
+.coordinator-index {
+  font: 500 .75rem/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+.coordinator-card h3 {
+  font-size: clamp(1.1rem, 1.35vw, 1.32rem);
+  font-weight: 620;
+  letter-spacing: -.03em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+@media (max-width: 1000px) {
+  .coordinator-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
 @media (max-width: 740px) {
-  .about-copy, .coordinators dl { grid-template-columns: 1fr; gap: 1.7rem }
+  .about-copy, .coordinators dl, .coordinator-grid { grid-template-columns: 1fr; gap: 1rem }
   .about-copy .display { max-width: none; font-size: 12vw }
   .about-copy .display span { display: inline }
   .contact-links a { gap: .5rem }

@@ -10,7 +10,7 @@ test('the programme, chapters, imagery and FAQ categories are coherent', () => {
   assert.equal(new Set(events.map(item => item.id)).size, events.length)
   assert.deepEqual(new Set(faqs.map(item => item[0])), new Set(faqCategories))
   assert.deepEqual(chapters.map(c => c.label), ['Overview', 'Format', 'Venue', 'Entry fee'])
-  const images = ['campus', ...events.map(item => item.image), ...chapters.map(item => item.image),
+  const images = ['campus', ...events.map(item => item.image), ...chapters.map(item => item.image).filter(Boolean),
     ...[340, 830, 1680].flatMap(width => tileLayout(width).map(tile => tile.name))]
   for (const image of new Set(images)) assert.ok(existsSync('public/media/' + image + '.webp'), image)
 })

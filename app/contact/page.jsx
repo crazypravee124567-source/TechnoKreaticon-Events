@@ -2,7 +2,12 @@ import { useRef, useState } from 'react'
 import { MapPin, Map, Rotate3D, Image, Mail, Phone, ChevronDown } from 'lucide-react'
 import { SummitForm } from '../../components/ui/Forms'
 import Scene from '../../components/canvas/Scene'
+import { tilt, resetTilt } from '../../lib/motion'
 import { campus, organisers, coordinators } from '../../lib/summit'
+
+function initialsFor(name) {
+  return name.trim().split(/\s+/).slice(0, 2).map(part => part[0].toUpperCase()).join('')
+}
 
 export default function Contact({ reduced }) {
   const [rotation, rotate] = useState(0)
@@ -32,10 +37,26 @@ export default function Contact({ reduced }) {
       </div>
       <div className="contact-form glass"><SummitForm /></div>
     </div>
-    <details className="coordinators">
+    <details className="coordinators" open>
       <summary>Meet the coordinators <ChevronDown size={23} /></summary>
-      <dl>{coordinators.map(([role, names]) =>
-        <div key={role}><dt>{role}</dt><dd>{names}</dd></div>)}</dl>
+      <div className="coordinator-grid">
+        {coordinators.map(([role, name], i) => (
+          <article
+            className="glass coordinator-card"
+            key={name}
+            onPointerMove={tilt}
+            onPointerLeave={resetTilt}
+          >
+            <div className="coordinator-avatar" aria-hidden="true">
+              <span>{initialsFor(name)}</span>
+            </div>
+            <div className="coordinator-info">
+              <span className="coordinator-index">0{i + 1} · {role}</span>
+              <h3>{name}</h3>
+            </div>
+          </article>
+        ))}
+      </div>
     </details>
   </section>
 }

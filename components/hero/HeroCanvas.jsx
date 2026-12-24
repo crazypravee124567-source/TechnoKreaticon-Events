@@ -131,7 +131,7 @@ function Particles({ motion }) {
   </points>
 }
 
-const sources = Object.fromEntries(['android', 'stage', 'vr', 'robotics', 'design', 'hackathon', 'campus'].map(name => [name, '/media/' + name + '.webp']))
+const sources = Object.fromEntries(['stage', 'vr', 'robotics', 'design', 'hackathon', 'campus'].map(name => [name, '/media/' + name + '.webp']))
 
 export default function HeroCanvas({ chapter, input, onReady }) {
   const { camera, size } = useThree()
@@ -162,6 +162,6 @@ export default function HeroCanvas({ chapter, input, onReady }) {
     {tileLayout(size.width).map(tile =>
       <Photograph key={tile.name} tile={tile} texture={textures[tile.name]} motion={motion} />)}
     <Particles motion={motion} />
-    <Subject chapter={chapter} texture={textures[chapters[chapter].image]} motion={motion} />
+    {chapters[chapter].image && <Subject chapter={chapter} texture={textures[chapters[chapter].image]} motion={motion} />}
   </>
 }
