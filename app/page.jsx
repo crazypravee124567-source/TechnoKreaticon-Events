@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, Mouse, Ticket, MapPin } from 'lucide-react'
+import { ArrowDown, Ticket, MapPin } from 'lucide-react'
 import { gsap } from 'gsap'
 import { chapters, dateLabel, edition, eventDate } from '../lib/summit'
 
@@ -23,7 +23,6 @@ function ChapterBar({ chapter, change }) {
           <span className="chapter-index">0{i + 1}</span><span>{label}</span>
         </button>)}
     </div>
-    <Link className="scroll-link" to="/#about"><Mouse size={20} strokeWidth={1.6} />Scroll to explore</Link>
   </div>
 }
 

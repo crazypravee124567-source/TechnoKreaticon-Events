@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { useReveal, tilt, resetTilt } from '../../lib/motion'
 import { durationHours, eventName, organisers, historyMilestones } from '../../lib/summit'
 
@@ -18,12 +18,11 @@ export default function About() {
         <p>CyberZen, the student tech community at PPG Institute of Technology, runs the hackathon alongside coding competitions, AI workshops and cybersecurity events.</p>
       </div>
     </div>
-    <details className="coordinators history">
-      <summary>Our story <ChevronDown size={23} /></summary>
+    <div className="history">
       <ol>{historyMilestones.map(([name, text]) =>
         <li className="glass" key={name} onPointerMove={tilt} onPointerLeave={resetTilt}>
           <h3>{name}</h3><p>{text}</p>
         </li>)}</ol>
-    </details>
+    </div>
   </section>
 }

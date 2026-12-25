@@ -124,9 +124,53 @@ dialog::backdrop { background: #11141d66; backdrop-filter: blur(9px) }
 .contact-links { display: grid; gap: .9rem }
 .contact-links a { display: inline-flex; gap: .8rem; align-items: center; width: fit-content; font-size: clamp(.9rem,1.22vw,1.25rem) }
 .contact-links a:hover { color: #c61b2c }
-.globe-area { position: relative }
-.globe-area .scene-contact { inset: 0 0 26px; z-index: 0 }
-.globe-control { position: relative }
+.globe-area { position: relative; margin-top: 1.5rem }
+.earth-globe-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(290px, 28vw, 410px);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: grab;
+  background: radial-gradient(circle at 50% 45%, #eaf1f9 0%, #f8f9fa 72%);
+  border: 1px solid var(--line);
+}
+.earth-globe-stage:active { cursor: grabbing }
+.earth-country-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: .42rem .85rem;
+  border-radius: 30px;
+  background: #111112d9;
+  backdrop-filter: blur(10px);
+  color: white;
+  font: 500 .78rem/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  pointer-events: none;
+  border: 1px solid #ffffff30;
+}
+.earth-tooltip {
+  background: #111112e6;
+  color: white;
+  padding: .4rem .7rem;
+  border-radius: 8px;
+  font: 500 .8rem/1.3 var(--mono);
+  border: 1px solid #ffffff2a;
+}
+.globe-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin: .75rem 0 0;
+  color: var(--muted);
+  font: 500 .78rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  text-align: center;
+}
 .coordinators { margin-top: 3rem; border-block: 1px solid var(--line) }
 .coordinators summary { display: flex; align-items: center; gap: .7rem; justify-content: space-between; padding-block: 1.5rem; font-size: clamp(1.25rem, 2vw, 2rem); font-weight: 580; letter-spacing: -.04em; cursor: pointer }
 .coordinators[open] svg { transform: rotate(180deg); color: var(--red) }

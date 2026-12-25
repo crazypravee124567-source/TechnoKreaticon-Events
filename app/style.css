@@ -173,7 +173,7 @@ main { position: relative; isolation: isolate; overflow: clip; min-height: calc(
   height: var(--chapters); background: white; border-top: 1px solid var(--line); display: flex; align-items: center;
   justify-content: space-between; padding-inline: var(--gutter); gap: 4vw;
 }
-.chapters { display: flex; align-items: center; width: 67%; gap: 2vw }
+.chapters { display: flex; align-items: center; width: 100%; max-width: 980px; gap: 2vw }
 .chapters button {
   flex: 1; position: relative; border-top: 2px solid #e3e4e6; display: flex; gap: .92rem; align-items: center;
   font-size: clamp(.9rem, 1.12vw, 1.2rem); font-weight: 540; padding: 1rem 0 .35rem; letter-spacing: -.02em; color: #5f6067;
